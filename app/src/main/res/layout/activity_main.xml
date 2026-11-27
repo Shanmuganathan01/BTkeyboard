@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="#0E0E16">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="BT Keyboard"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#F1F1F5" />
+
+                <TextView
+                    android:id="@+id/statusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Not connected"
+                    android:textSize="11sp"
+                    android:textColor="#9A9AB0" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/micButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/gradient_button_purple"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:src="@drawable/ic_mic"
+                android:scaleType="centerInside"
+                android:padding="11dp"
+                android:contentDescription="Voice input"
+                android:layout_marginEnd="6dp" />
+
+            <ImageButton
+                android:id="@+id/logoutButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/gradient_button_danger"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:src="@drawable/ic_logout"
+                android:scaleType="centerInside"
+                android:padding="11dp"
+                android:contentDescription="Disconnect" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/connectionCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_dark_bg"
+            android:padding="10dp"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/bluetoothButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Connect via Bluetooth"
+                android:background="@drawable/gradient_button_purple"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/typingBox"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:hint="Type here..."
+            android:inputType="textMultiLine"
+            android:gravity="top"
+            android:background="@drawable/card_dark_bg"
+            android:padding="8dp"
+            android:textColor="#F1F1F5"
+            android:textColorHint="#6E6E85"
+            android:textSize="13sp"
+            android:layout_marginBottom="6dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp">
+
+                <TextView
+                    android:id="@+id/trackpad"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/trackpad_dark_bg"
+                    android:text="Trackpad\n1 finger: move · tap: click\n2 fingers: scroll"
+                    android:textAlignment="center"
+                    android:gravity="center"
+                    android:textColor="#4A4A5E"
+                    android:textSize="12sp" />
+
+                <ImageButton
+                    android:id="@+id/floatingPanelButton"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/gradient_button_purple"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:src="@drawable/ic_menu"
+                    android:scaleType="centerInside"
+                    android:padding="12dp"
+                    android:contentDescription="Show more options" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="40dp"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <TextView
+                    android:id="@+id/portraitScrollUp"
+                    android:layout_width="32dp"
+                    android:layout_height="28dp"
+                    android:gravity="center"
+                    android:text="▲"
+                    android:textSize="14sp"
+                    android:textColor="#B0B0C8"
+                    android:layout_marginBottom="4dp" />
+
+                <FrameLayout
+                    android:id="@+id/portraitScrollTrack"
+                    android:layout_width="28dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/scrollbar_track_bg">
+
+                    <View
+                        android:id="@+id/portraitScrollThumb"
+                        android:layout_width="20dp"
+                        android:layout_height="70dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/scrollbar_thumb_bg" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/portraitScrollDown"
+                    android:layout_width="32dp"
+                    android:layout_height="28dp"
+                    android:gravity="center"
+                    android:text="▼"
+                    android:textSize="14sp"
+                    android:textColor="#B0B0C8"
+                    android:layout_marginTop="4dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="0dp">
+
+            <Button
+                android:id="@+id/fullKeypadButton"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_weight="1"
+                android:text="Full Keypad"
+                android:textSize="11sp"
+                android:background="@drawable/gradient_button_purple"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/closeTabsButton"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_weight="1"
+                android:text="Close Tab"
+                android:textSize="11sp"
+                android:background="@drawable/gradient_button_danger"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="4dp"
+                android:layout_marginStart="4dp" />
+
+            <Button
+                android:id="@+id/longPressButton"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_weight="1"
+                android:text="Drag"
+                android:textSize="11sp"
+                android:background="@drawable/gradient_button_accent"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/rightClickButton"
+                android:layout_width="0dp"
+                android:layout_height="72dp"
+                android:layout_weight="1"
+                android:text="Right Click"
+                android:textSize="11sp"
+                android:background="@drawable/gradient_button_purple"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/bottomPanel"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:gravity="bottom"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_dark_bg"
+            android:padding="12dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="More Options"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#F1F1F5"
+                android:layout_marginBottom="8dp" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:rowCount="6"
+                android:layout_marginBottom="4dp">
+
+                <!-- Row 0: Ctrl+A | Ctrl+C -->
+                <Button
+                    android:id="@+id/panelSelectAllButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="0"
+                    android:layout_column="0"
+                    android:text="Ctrl+A"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_purple"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+
+                <Button
+                    android:id="@+id/panelCopyButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="0"
+                    android:layout_column="1"
+                    android:text="Ctrl+C"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_purple"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+
+                <!-- Row 1: Ctrl+V | Ctrl+S -->
+                <Button
+                    android:id="@+id/panelPasteButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="1"
+                    android:layout_column="0"
+                    android:text="Ctrl+V"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_accent"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+
+                <Button
+                    android:id="@+id/panelSaveButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="1"
+                    android:layout_column="1"
+                    android:text="Ctrl+S"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_purple"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+
+                <!-- Row 2: Close Tab | Right Click -->
+                <Button
+                    android:id="@+id/panelCloseTabButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="2"
+                    android:layout_column="0"
+                    android:text="Close Tab"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_danger"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+
+                <Button
+                    android:id="@+id/panelRightClickButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="2"
+                    android:layout_column="1"
+                    android:text="Right Click"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_purple"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+
+                <!-- Row 3: PrtScr | Drag -->
+                <Button
+                    android:id="@+id/panelPrintScreenButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="3"
+                    android:layout_column="0"
+                    android:text="PrtScr"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_purple"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+
+                <Button
+                    android:id="@+id/panelDragButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="3"
+                    android:layout_column="1"
+                    android:text="Drag"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_accent"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+
+                <!-- Row 4: Tab | Win -->
+                <Button
+                    android:id="@+id/panelTabButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="4"
+                    android:layout_column="0"
+                    android:text="Tab"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_accent"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+
+                <Button
+                    android:id="@+id/panelWindowsButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="4"
+                    android:layout_column="1"
+                    android:text="Win"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_purple"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+
+                <!-- Row 5: Esc | Delete -->
+                <Button
+                    android:id="@+id/panelEscapeButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="5"
+                    android:layout_column="0"
+                    android:text="Esc"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_danger"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+
+                <Button
+                    android:id="@+id/panelDeleteButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_columnWeight="1"
+                    android:layout_row="5"
+                    android:layout_column="1"
+                    android:text="Delete"
+                    android:textSize="10sp"
+                    android:background="@drawable/gradient_button_danger"
+                    android:backgroundTint="@null"
+                    app:backgroundTint="@null"
+                    android:textColor="#FFFFFF"
+                    android:layout_margin="4dp" />
+            </GridLayout>
+
+            <Button
+                android:id="@+id/closePanelButton"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Close"
+                android:textSize="12sp"
+                android:background="@drawable/gradient_button_danger"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

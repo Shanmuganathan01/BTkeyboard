@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="#0E0E16">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:background="#12121C">
+
+        <TextView
+            android:id="@+id/fullscreenStatusText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Fullscreen Trackpad"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#F1F1F5" />
+
+        <ImageButton
+            android:id="@+id/exitFullscreenButton"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/gradient_button_danger"
+            android:backgroundTint="@null"
+            app:backgroundTint="@null"
+            android:src="@drawable/ic_close"
+            android:scaleType="centerInside"
+            android:padding="7dp"
+            android:contentDescription="Exit fullscreen trackpad" />
+    </LinearLayout>
+
+    <!-- Top/bottom padding reduced (10dp -> 4dp) so the bar can be taller -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:paddingEnd="0dp">
+
+        <!-- TALLER bar: smaller arrows + smaller thumb = much longer pull distance,
+             so speed changes smoothly just like portrait mode -->
+        <LinearLayout
+            android:layout_width="56dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/fullscreenScrollUp"
+                android:layout_width="46dp"
+                android:layout_height="26dp"
+                android:gravity="center"
+                android:text="▲"
+                android:textSize="16sp"
+                android:textColor="#B0B0C8"
+                android:layout_marginBottom="2dp" />
+
+            <FrameLayout
+                android:id="@+id/fullscreenScrollTrack"
+                android:layout_width="46dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/scrollbar_track_bg">
+
+                <!-- SMALLER drag button: 110dp -> 52dp tall -->
+                <View
+                    android:id="@+id/fullscreenScrollThumb"
+                    android:layout_width="38dp"
+                    android:layout_height="52dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/scrollbar_thumb_bg" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/fullscreenScrollDown"
+                android:layout_width="46dp"
+                android:layout_height="26dp"
+                android:gravity="center"
+                android:text="▼"
+                android:textSize="16sp"
+                android:textColor="#B0B0C8"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="84dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:background="@drawable/card_dark_bg"
+            android:padding="6dp"
+            android:layout_marginStart="28dp"
+            android:layout_marginEnd="10dp">
+
+            <Button
+                android:id="@+id/fullscreenRightClickButton"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:text="RC"
+                android:textSize="10sp"
+                android:background="@drawable/gradient_button_purple"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="4dp" />
+
+            <Button
+                android:id="@+id/fullscreenLongPressButton"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:text="DG"
+                android:textSize="10sp"
+                android:background="@drawable/gradient_button_accent"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="4dp" />
+
+            <Button
+                android:id="@+id/fullscreenCloseTabsButton"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:text="CT"
+                android:textSize="10sp"
+                android:background="@drawable/gradient_button_danger"
+                android:backgroundTint="@null"
+                app:backgroundTint="@null"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/fullscreenTrackpad"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/trackpad_dark_bg"
+            android:text="Trackpad\n1 finger: move · tap: click\n2 fingers: scroll"
+            android:textAlignment="center"
+            android:gravity="center"
+            android:textColor="#4A4A5E"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>
