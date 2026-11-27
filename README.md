@@ -11,7 +11,7 @@ Use your Android phone as a **wireless trackpad, keyboard and shortcut deck** fo
 
 | Setup | Connected | Shortcut deck | Full-screen trackpad |
 |---|---|---|---|
-| ![Setup](docs/images/setup.png) | ![Connected](docs/images/connected.png) | ![Deck](docs/images/more-options.png) | ![Fullscreen](docs/images/fullscreen.png) |
+| ![Setup](1.jpeg) | ![Connected](2.jpeg) | ![Deck](3.jpeg) | ![Fullscreen](4.jpeg) |
 
 ## Features
 
